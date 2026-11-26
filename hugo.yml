@@ -1,5 +1,5 @@
-baseURL: "https://vopslabs.com"
-title: "vOps Labs"
+baseURL: "https://opsarise.com"
+title: "opsarise labs"
 theme: hextra
 
 enableRobotsTXT: true
@@ -13,7 +13,8 @@ services:
     ID: G-P5DR0LVMK5
 
 outputs:
-  home: [html, llms]
+  home: [html]
+  # home: [html, llms]
   page: [html, markdown]
   section: [html, rss, markdown]
 
@@ -22,7 +23,7 @@ languages:
   en:
     languageName: English
     weight: 1
-    title: vOps Labs
+    title: opsarise labs
 module:
   hugoVersion:
     extended: true
@@ -209,7 +210,7 @@ params:
     type: giscus
     # https://giscus.app/
     giscus:
-      repo: hrabid/vopslabs
+      repo: hrabid/opsarise
       repoId: R_kgDORCGLJA
       category: General
       categoryId: DIC_kwDORCGLJM4C1fKK
