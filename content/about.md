@@ -22,7 +22,7 @@ A technophile living in the terminal. Also passionate Unix/Linux enthusiast on a
 
 I'm **Abid**. I spend most of my time deep in the terminal, tinkering with Linux systems, automating workflows, and documenting everything I learn along the way.
 
-This site — **vOps Labs** — is my public learning journal. Every article, note, and guide here reflects something I've genuinely worked through myself.
+This site — **opsarise Labs** — is my public learning journal. Every article, note, and guide here reflects something I've genuinely worked through myself.
 
 > ⚡ _Technology is the opium of technophiles._ — hrabid
 
@@ -60,11 +60,11 @@ features="dotfiles manager: chezmoi|keyboard-driven workflow"
 image="/images/dotfiles.png" >}}
 
 {{< project-showcase
-title="vopslabs.com"
+title="opsarise.com"
 description="This Website"
-github="https://github.com/hrabid/vopslabs"
+github="https://github.com/hrabid/opsarise"
 demo=""
-website="https://vopslabs.com"
+website="https://opsarise.com"
 tags="hugo,hextra,markdown"
 features="Sharing my Journey|Documenting what I am learning"
 image="/images/logo.svg" >}}
@@ -81,5 +81,5 @@ I'm always happy to connect with fellow Linux enthusiasts, learners, or anyone c
 {{< card link=mailto:hrabid@outlook.com title="Email" icon="mail" subtitle="Mail me" >}}
 {{< card title="GitHub" icon="github" link="https://github.com/hrabid" subtitle="github.com/hrabid → Check out my repos and dotfiles" >}}
 {{< card title="X / Twitter" icon="x-twitter" link="https://x.com/hrabid2" subtitle="@hrabid2007 → Sharing my thoughts" >}}
-{{< card link="https://t.me/vopslabs" title="Telegram" icon="telegram" subtitle="t.me/vopslabs → Stay updated" >}}
+{{< card link="https://t.me/opsarise" title="Telegram" icon="telegram" subtitle="t.me/opsarise → Stay updated" >}}
 {{< /cards >}}

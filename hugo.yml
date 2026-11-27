@@ -31,7 +31,7 @@ module:
 
   # workspace: hugo.work
   # imports:
-  #   - path: github.com/hrabid/vopslab
+  #   - path: github.com/hrabid/opsarise
 
 markup:
   highlight:
@@ -80,7 +80,7 @@ menu:
         icon: github
     - name: X
       weight: 7
-      url: "https://x.com/hrabid2007"
+      url: "https://x.com/opsarise"
       params:
         icon: twitter
 
@@ -139,9 +139,9 @@ params:
     width: normal
   social:
     github: "hrabid"
-    twitter: "hrabid2007"
-    facebook: "vopslabs"
-    telegram: "vopslabs"
+    twitter: "opsarise"
+    facebook: "opsarise"
+    telegram: "opsarise"
 
 
 
@@ -164,7 +164,7 @@ params:
 
   editURL:
     enable: false
-    base: "https://github.com/hrabid/vopslabs/tree/master/content"
+    base: "https://github.com/hrabid/opsarise/tree/master/content"
 
   blog:
     list:

@@ -12,7 +12,7 @@ cascade:
 authors:
   - name: "Abid"
     image: "/images/hrabid.jpg"
-    link: "https://vopslabs.com/about"
+    link: "https://opsarise.com/about"
 comments: true
 featured: true
 summary: "a low-level font configuration & customization library for unix-like operating system."
