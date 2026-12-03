@@ -1,11 +1,85 @@
-body,
-.content {
-  font-family: "Quattrocento", serif !important;
+/* ==========================================================
+   fonts.css
+   Oxanium      -> headings + site chrome (menu, header, footer, UI, meta)
+   Quattrocento -> main blog content
+   System mono  -> code
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&family=Quattrocento:wght@400;700&display=swap");
+
+/* Self-hosted alternative (static/fonts/):
+@font-face {
+  font-family: "Oxanium";
+  src: url("/fonts/Oxanium-Variable.ttf") format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Quattrocento";
+  src: url("/fonts/Quattrocento-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+*/
+
+:root {
+  --font-site:    "Quattrocento", system-ui, sans-serif;
+  --font-content: "Oxanium", Georgia, serif;
+  --font-mono:    ui-monospace, monospace;
 }
 
-code,
-pre,
-kbd,
-samp {
-  font-family: monospace, ui-monospace;
+/* ---------- Site default: Oxanium ---------- */
+html, body {
+  font-family: var(--font-site);
+}
+
+/* ---------- Site chrome: menu, header, footer, UI, meta ---------- */
+header, header a,
+nav, nav a, .menu, .menu a, .nav-links a,
+footer, footer a, .footer,
+.site-title, .logo, .brand, .navbar-brand,
+.post-meta, .meta, time, .tags, .tag, .taxonomy, .categories, .reading-time,
+.toc, .toc a, #TableOfContents, #TableOfContents a,
+.pagination, .pagination a,
+button, input, select, textarea, .btn, .button,
+figcaption {
+  font-family: var(--font-site) !important;
+}
+
+/* ---------- Main blog content: Quattrocento ---------- */
+article, .post-content, .article-content, .content,
+article p, .post-content p, .article-content p, .content p,
+article li, .post-content li, .article-content li, .content li,
+article td, .post-content td, .article-content td, .content td,
+article th, .post-content th, .article-content th, .content th,
+article blockquote, .post-content blockquote, .content blockquote,
+.post-summary, .summary, .card-text {
+  font-family: var(--font-content);
+}
+
+.post-content, .article-content, article, .content {
+  font-size: 18px;      /* Quattrocento runs small */
+  line-height: 1.7;
+}
+
+/* ---------- Headings: Oxanium everywhere (incl. inside articles) ---------- */
+h1, h2, h3, h4, h5, h6,
+.post-title, .page-title, .list-title, .card-title,
+article h1, article h2, article h3, article h4, article h5, article h6,
+.post-content h1, .post-content h2, .post-content h3,
+.post-content h4, .post-content h5, .post-content h6,
+.content h1, .content h2, .content h3,
+.content h4, .content h5, .content h6,
+.article-content h1, .article-content h2, .article-content h3,
+.article-content h4, .article-content h5, .article-content h6 {
+  font-family: var(--font-site) !important;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* ---------- Monospace: system default ---------- */
+code, kbd, samp, pre, pre code,
+.highlight, .highlight pre, .chroma {
+  font-family: var(--font-mono) !important;
+  font-size: 0.9em;
 }

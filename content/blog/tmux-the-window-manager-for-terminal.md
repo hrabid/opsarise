@@ -142,7 +142,10 @@ Philosophy:
 - Don't alter the default Keybindings
 - There is no tpm, tmux plugin manager, plugins I use, It just add more distruction & load time.
 - I like the ui customization but also don't like to maintain it often. So, I stick with this this ui for a while.
-  Here's what is use as my configuration:
+
+Here's what is use as my configuration:
+
+`~/.tmux.conf`
 
 ```conf
 ##### REQUIREMENTS #####
@@ -151,26 +154,43 @@ Philosophy:
 ##### tmux color ##
 set -g default-terminal "tmux-256color"
 set -g terminal-features 'xterm*:RGB,alacritty:RGB,kitty:RGB,wezterm:RGB,foot:RGB'
+set -g allow-passthrough on
+set -g focus-events on
 
 ##### MOUSE MODE #####
 set -g mouse on
 
 ##### VIM Keybindings #####
 set -g mode-keys vi
+set-window-option -g mode-keys vi
+bind h select-pane -L
+bind j select-pane -D
+bind k select-pane -U
+bind l select-pane -R
 
 ##### History Limit #####
 set -g history-limit 100000
 
-##### THEME COLORS #####
-# Accent color (gold theme)
-set -g @tc "#00abab"
+##### Start index from 1 #####
+set -g base-index 1
+set -g pane-base-index 1
+set-window-option -g pane-base-index 1
+set-option -g renumber-windows on
 
-# Grays
-set -g @g0 "#262626"
-set -g @g1 "#303030"
-set -g @g2 "#3a3a3a"
-set -g @g3 "#444444"
-set -g @g4 "#626262"
+##### THEME COLORS (matugen-aware, per-variable fallback) #####
+# matugen.conf is (re)written by matugen on wallpaper change and
+# defines @thm_* variables. -q means: don't error if the file is missing.
+source-file -q ~/.config/tmux/matugen.conf
+
+# Each line falls back to the original static color if matugen hasn't
+# run yet, or hasn't set that particular @thm_* variable.
+set -gF @tc "#{?@thm_primary,#{@thm_primary},#00abab}"
+
+set -gF @g0 "#{?@thm_bar_bg,#{@thm_bar_bg},#262626}"
+set -gF @g1 "#{?@thm_surface_low,#{@thm_surface_low},#303030}"
+set -gF @g2 "#{?@thm_surface,#{@thm_surface},#3a3a3a}"
+set -gF @g3 "#{?@thm_outline,#{@thm_outline},#444444}"
+set -gF @g4 "#{?@thm_text_variant,#{@thm_text_variant},#626262}"
 
 ##### ICONS #####
 set -g @rarrow ""
@@ -180,6 +200,7 @@ set -g @session_icon ""
 set -g @time_icon ""
 set -g @date_icon ""
 set -g @icon_cpu ""
+set -g @dir_icon ""
 
 ##### BASIC STATUS BAR #####
 set -g status on
@@ -195,7 +216,9 @@ set -g status-left "\
 #[fg=#{@g0},bg=#{@tc},bold] #{@user_icon} #(whoami)@#h \
 #[fg=#{@tc},bg=#{@g2}]#{@rarrow}\
 #[fg=#{@tc},bg=#{@g2}] #{@session_icon} #S \
-#[fg=#{@g2},bg=#{@g0}]#{@rarrow}\
+#[fg=#{@g2},bg=#{@g1}]#{@rarrow}\
+#[fg=#{@tc},bg=#{@g1}] #{@dir_icon} #{b:pane_current_path} \
+#[fg=#{@g1},bg=#{@g0}]#{@rarrow}\
 "
 
 ##### RIGHT STATUS #####
@@ -254,7 +277,30 @@ set -g window-style "bg=default"
 set -g window-active-style "bg=default"
 ```
 
+
+- Colors in UI is generated from matugen, if matugen is not configured it falls back to a pre-configured colorscheme located in `~/.config/tmux/fallback.conf`: 
+
+
+```conf
+##### STATIC FALLBACK THEME COLORS #####
+# Used when ~/.config/tmux/colors-matugen.conf doesn't exist yet
+# (e.g. matugen hasn't run on this machine, or generation failed).
+# This is the exact original gold/gray palette.
+
+# Accent color (teal)
+set -g @tc "#00abab"
+
+# Grays
+set -g @g0 "#262626"
+set -g @g1 "#303030"
+set -g @g2 "#3a3a3a"
+set -g @g3 "#444444"
+set -g @g4 "#626262"
+```
+
+
+
 ## Showcase
 
 The ui now look like this:
-![](/images/tmux-ss.jpg)
+![](/images/tmux-ss.png)
